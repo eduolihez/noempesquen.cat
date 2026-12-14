@@ -229,7 +229,11 @@ async function sensePistes( page, vist, valors, { dom = true } = {} ) {
 			{ ...window.sessionStorage },
 		] )
 	);
-	const text = dom ? await page.content() : '';
+	// Sense els blocs <style>: WordPress hi posa decimals de colors (p. ex.
+	// «33.0384615385») que contenen per casualitat valors curts com un CVC.
+	const text = dom
+		? ( await page.content() ).replace( /<style[\s\S]*?<\/style>/gi, '' )
+		: '';
 	const registre = vist();
 	for ( const valor of valors ) {
 		expect( emmagatzemat ).not.toContain( valor );
