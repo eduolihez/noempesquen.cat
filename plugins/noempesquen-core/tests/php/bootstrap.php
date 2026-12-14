@@ -19,6 +19,7 @@ require_once dirname( __DIR__, 2 ) . '/includes/idioma-nucli.php';
 require_once dirname( __DIR__, 2 ) . '/includes/seo-idioma-nucli.php';
 require_once dirname( __DIR__, 2 ) . '/includes/video-nucli.php';
 require_once dirname( __DIR__, 2 ) . '/includes/complianz-idioma-nucli.php';
+require_once dirname( __DIR__, 2 ) . '/includes/xat-nucli.php';
 
 if ( ! function_exists( 'esc_html' ) ) {
 	/**

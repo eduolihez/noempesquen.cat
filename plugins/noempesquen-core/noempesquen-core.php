@@ -21,6 +21,7 @@ define( 'NEP_URL', plugin_dir_url( __FILE__ ) );
 require_once NEP_PATH . 'includes/idioma.php';
 require_once NEP_PATH . 'includes/seo-idioma.php';
 require_once NEP_PATH . 'includes/complianz-idioma.php';
+require_once NEP_PATH . 'includes/xat.php';
 require_once NEP_PATH . 'includes/acces-admin.php';
 require_once NEP_PATH . 'includes/capacitats.php';
 require_once NEP_PATH . 'includes/validacio-missio.php';
