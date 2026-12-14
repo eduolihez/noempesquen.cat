@@ -176,3 +176,38 @@ function nep_seo_og_locale( string $idioma ): string {
 function nep_seo_es_noindex( string $clau ): bool {
 	return 'compte' === $clau;
 }
+
+/**
+ * Imatge Open Graph per defecte, en el format que espera `Images::add_image()` de Yoast.
+ * Yoast només emet `url`, `width`, `height` i `type`; `alt` hi va per si una versió futura el fa servir.
+ *
+ * @param string $url Adreça absoluta de la imatge.
+ * @param string $alt Text alternatiu (ja traduït).
+ * @return array{url: string, width: int, height: int, type: string, alt: string}
+ */
+function nep_seo_og_imatge_defecte( string $url, string $alt ): array {
+	return array(
+		'url'    => $url,
+		'width'  => 1200,
+		'height' => 630,
+		'type'   => 'image/png',
+		'alt'    => $alt,
+	);
+}
+
+/**
+ * Títol d'una 404 amb el nom del lloc que ja posa el SEO: «<títol> - <nom>». El nom és
+ * el que hi ha després de l'últim « - » del títol actual; si no n'hi ha, el del lloc.
+ *
+ * @param string $titol  Títol ja traduït (sense nom del lloc).
+ * @param string $actual Títol que havia calculat el SEO o el nucli.
+ * @param string $nom    Nom del lloc, de reserva.
+ * @return string
+ */
+function nep_seo_titol_404( string $titol, string $actual, string $nom ): string {
+	$pos = strrpos( $actual, ' - ' );
+	if ( false !== $pos && strlen( $actual ) > $pos + 3 ) {
+		$nom = substr( $actual, $pos + 3 );
+	}
+	return '' === $nom ? $titol : $titol . ' - ' . $nom;
+}

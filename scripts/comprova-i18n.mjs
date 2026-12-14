@@ -6,8 +6,10 @@
  *   node scripts/comprova-i18n.mjs [baseUrl] [--sense-301] [--ayuda]
  *
  * Para cada URL esperada comprueba: status 200, `<html lang>`, canonical
- * autorreferenciado, hreflang recíproco (+ x-default) y, aparte, los 301 de las
- * URLs catalanas antiguas. Imprime también Vary/Age/Cache-Control (informativo;
+ * autorreferenciado, hreflang recíproco (+ x-default → /ca/, decisión de f4672ec)
+ * y, aparte, los 301 de las URLs catalanas antiguas. Las páginas ES se piden con la
+ * cookie `nep_idioma=es` (sin ella el sitio redirige a /ca/: se comprueba aparte).
+ * En las páginas noindex (cuenta) el canonical es opcional. Imprime también Vary/Age/Cache-Control (informativo;
  * sirve para ver Varnish). Sale con código 1 si algo falla.
  * La tabla es la de docs/despliegue-i18n.md; mantenerlas a la par.
  */
@@ -27,7 +29,7 @@ const PARELLS = [
 	{ es: '/', ca: '/ca/' },
 	{ es: '/como-funciona/', ca: '/ca/com-funciona/' },
 	{ es: '/misiones/', ca: '/ca/missions/' },
-	{ es: '/cuenta/', ca: '/ca/compte/' },
+	{ es: '/cuenta/', ca: '/ca/compte/', noindex: true },
 	{ es: '/contacto/', ca: '/ca/contacte/' },
 	{ es: '/sobre-el-proyecto/', ca: '/ca/sobre-el-projecte/' },
 	{ es: '/simulador/', ca: '/ca/simulador/' },
@@ -89,8 +91,11 @@ const attr = ( etiqueta, nom ) => {
 const etiquetes = ( html, nom ) =>
 	html.match( new RegExp( `<${ nom }\\b[^>]*>`, 'gi' ) ) || [];
 
-async function peticio( cami ) {
-	return fetch( base + cami, { redirect: 'manual' } );
+// Las rutas ES se piden con la cookie de idioma: sin ella, el sitio redirige a /ca/.
+const GALETA_ES = { cookie: 'nep_idioma=es' };
+
+async function peticio( cami, capcaleres = {} ) {
+	return fetch( base + cami, { redirect: 'manual', headers: capcaleres } );
 }
 
 function info( res ) {
@@ -105,7 +110,7 @@ async function comprovaPagina( cami, idioma, parell ) {
 	const informa = parell.dubte ? dubte : ko;
 	let res;
 	try {
-		res = await peticio( cami );
+		res = await peticio( cami, idioma === 'es' ? GALETA_ES : {} );
 	} catch ( e ) {
 		informa( `sin respuesta: ${ e.message }` );
 		return;
@@ -135,7 +140,19 @@ async function comprovaPagina( cami, idioma, parell ) {
 	if ( canons.length > 1 ) {
 		nom( `${ canons.length } <link rel="canonical"> (esperado 1)` );
 	}
-	if ( ! canonHref ) {
+	if ( parell.noindex ) {
+		// Página noindex: sin canonical, con robots noindex.
+		const robots = etiquetes( html, 'meta' ).find(
+			( m ) => ( attr( m, 'name' ) || '' ).toLowerCase() === 'robots'
+		);
+		const contingut = robots ? attr( robots, 'content' ) || '' : '';
+		// Con Yoast (producción) no hay canonical; sin él (local) el nucleo lo emite: se acepta.
+		if ( /noindex/i.test( contingut ) ) {
+			ok( `robots noindex; canonical ${ canonHref ?? 'ausente' } (aceptado)` );
+		} else {
+			nom( `página sin noindex (robots="${ contingut }")` );
+		}
+	} else if ( ! canonHref ) {
 		nom( 'falta <link rel="canonical">' );
 	} else if ( ruta( canonHref ) === cami ) {
 		ok( `canonical ${ canonHref }` );
@@ -156,7 +173,7 @@ async function comprovaPagina( cami, idioma, parell ) {
 		es: parell.es,
 		'es-es': parell.es,
 		ca: parell.ca,
-		'x-default': parell.es,
+		'x-default': parell.ca,
 	};
 	const esAlt = alt.es ?? alt[ 'es-es' ];
 	const checks = [
@@ -200,9 +217,9 @@ async function comprovaRedireccio( origen, desti ) {
 }
 
 async function comprovaSenseRedireccio( cami ) {
-	console.log( `\nsin 301 ${ cami }` );
+	console.log( `\nsin 301 ${ cami } (con cookie nep_idioma=es)` );
 	try {
-		const res = await peticio( cami );
+		const res = await peticio( cami, GALETA_ES );
 		if ( res.status >= 300 && res.status < 400 ) {
 			ko(
 				`redirige (${ res.status } → ${ res.headers.get( 'location' ) }); no debe`
@@ -215,10 +232,33 @@ async function comprovaSenseRedireccio( cami ) {
 	}
 }
 
+// Sin cookie, una página ES redirige (302) a su equivalente /ca/ (catalán por defecto).
+async function comprovaCatalaPerDefecte( parell ) {
+	console.log( `\nsin cookie ${ parell.es }` );
+	try {
+		const res = await peticio( parell.es );
+		const loc = res.headers.get( 'location' );
+		if ( res.status === 302 && loc && ruta( loc ) === parell.ca ) {
+			ok( `302 → ${ loc } (catalán por defecto)` );
+		} else if ( res.status === 200 ) {
+			dubte( 'sin cookie responde 200 (¿redirección a /ca/ desactivada?)' );
+		} else {
+			ko(
+				`status ${ res.status }, Location ${ loc ?? '-' } (esperado 302 → ${ parell.ca })`
+			);
+		}
+	} catch ( e ) {
+		ko( `sin respuesta: ${ e.message }` );
+	}
+}
+
 console.log( `Comprobando ${ base }` );
 for ( const p of PARELLS ) {
 	await comprovaPagina( p.es, 'es', p );
 	await comprovaPagina( p.ca, 'ca', p );
+}
+for ( const p of PARELLS ) {
+	await comprovaCatalaPerDefecte( p );
 }
 if ( sense301 ) {
 	console.log( '\n(301 omitidos por --sense-301)' );

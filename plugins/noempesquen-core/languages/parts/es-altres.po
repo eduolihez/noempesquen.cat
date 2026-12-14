@@ -916,3 +916,11 @@ msgid "%d estrella de 3"
 msgid_plural "%d estrelles de 3"
 msgstr[0] "%d estrella de 3"
 msgstr[1] "%d estrellas de 3"
+
+#: includes/seo-idioma.php
+msgid "No et deixis pescar. Un simulador per aprendre a reconèixer estafes digitals."
+msgstr "No te dejes pescar. Un simulador para aprender a reconocer estafas digitales."
+
+#: includes/seo-idioma.php
+msgid "No s'ha trobat la pàgina"
+msgstr "No se ha encontrado la página"

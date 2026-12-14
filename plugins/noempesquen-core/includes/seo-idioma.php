@@ -327,3 +327,53 @@ add_filter(
 		return $molla;
 	}
 );
+
+/*
+ * Imatge Open Graph per defecte (Yoast): només a les pàgines que no en tenen cap.
+ * `wpseo_add_opengraph_images` s'executa ABANS de llegir la imatge de la pàgina (el
+ * contenidor sempre és buit), així que es fa servir `wpseo_add_opengraph_additional_images`,
+ * que Yoast crida després de la de la pàgina i abans de les plantilles i la imatge per
+ * defecte (`src/generators/open-graph-image-generator.php`). Si el lloc ja té una imatge
+ * per defecte a Yoast, no es toca. Sense Yoast no s'executa mai.
+ */
+add_filter(
+	'wpseo_add_opengraph_additional_images',
+	static function ( $contenidor ) {
+		if ( ! is_object( $contenidor ) || ! method_exists( $contenidor, 'has_images' ) || ! method_exists( $contenidor, 'add_image' ) || $contenidor->has_images() ) {
+			return $contenidor;
+		}
+		if ( class_exists( 'WPSEO_Options' ) && ( WPSEO_Options::get( 'og_default_image_id', '' ) || WPSEO_Options::get( 'og_default_image', '' ) ) ) {
+			return $contenidor;
+		}
+		$contenidor->add_image(
+			nep_seo_og_imatge_defecte(
+				get_theme_file_uri( 'assets/og-noempesquen.png' ),
+				__( 'No et deixis pescar. Un simulador per aprendre a reconèixer estafes digitals.', 'noempesquen' )
+			)
+		);
+		return $contenidor;
+	}
+);
+
+/*
+ * Títol de la 404 en l'idioma de la URL. Yoast fa servir una plantilla escrita en català
+ * i el nucli, el paquet d'idioma (que a la producció no hi és per al castellà).
+ */
+$nep_seo_titol_404 = static function ( $titol ) {
+	if ( ! is_404() || ! is_string( $titol ) ) {
+		return $titol;
+	}
+	return nep_seo_titol_404( __( 'No s\'ha trobat la pàgina', 'noempesquen' ), $titol, (string) get_bloginfo( 'name' ) );
+};
+add_filter( 'wpseo_title', $nep_seo_titol_404 );
+add_filter( 'wpseo_opengraph_title', $nep_seo_titol_404 );
+add_filter( 'wpseo_twitter_title', $nep_seo_titol_404 );
+add_filter(
+	'document_title_parts',
+	static function ( $parts ) {
+		if ( is_404() && is_array( $parts ) ) {
+			$parts['title'] = __( 'No s\'ha trobat la pàgina', 'noempesquen' );
+		}
+		return $parts;
+	}
+);
