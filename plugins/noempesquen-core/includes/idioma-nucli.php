@@ -273,7 +273,7 @@ function nep_ruta_ca_equivalent( string $uri, string $base = '/' ): ?string {
  * @return bool
  */
 function nep_es_robot( string $agent ): bool {
-	return '' === trim( $agent ) || 1 === preg_match( '/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview|headless|python-requests|curl|wget/i', $agent );
+	return '' === trim( $agent ) || 1 === preg_match( '/bot|crawl|spider|slurp|google|bing|lighthouse|facebookexternalhit|embedly|preview|headless|python-requests|curl|wget/i', $agent );
 }
 
 /**

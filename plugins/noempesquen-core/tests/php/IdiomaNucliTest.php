@@ -54,6 +54,9 @@ final class IdiomaNucliTest extends TestCase {
 		$this->assertNull( nep_desti_redireccio_ca( '/', '/', 'POST', null, $nav ) );
 		$this->assertNull( nep_desti_redireccio_ca( '/', '/', 'GET', null, 'Googlebot/2.1' ) );
 		$this->assertNull( nep_desti_redireccio_ca( '/', '/', 'GET', null, '' ) );
+		// Verificador de Google Search Console i altres eines de Google: no porten «bot» al nom.
+		$this->assertNull( nep_desti_redireccio_ca( '/', '/', 'GET', null, 'Mozilla/5.0 (compatible; Google-Site-Verification/1.0)' ) );
+		$this->assertNull( nep_desti_redireccio_ca( '/', '/', 'GET', null, 'Mozilla/5.0 (compatible; Google-InspectionTool/1.0)' ) );
 		$this->assertNull( nep_desti_redireccio_ca( '/cuenta/?verifica=1.abc', '/', 'GET', null, $nav ) );
 		$this->assertNull( nep_desti_redireccio_ca( '/simulador/?lang=es', '/', 'GET', null, $nav ) );
 	}
