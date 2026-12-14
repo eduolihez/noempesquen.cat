@@ -74,7 +74,7 @@ Requisitos del PDF del profesor, independientes del concurso.
 - Search Console: propiedad `https://noempesquen.cat/` verificada con la meta de Yoast; `wp-sitemap.xml` enviado (estado «No se ha podido obtener» al principio, normal; revisar en unos días). Para que Google verificase hubo que tratar `Google-Site-Verification` e `InspectionTool` como robots en la redirección de idioma.
 - SEO: un solo `og:locale`, títulos de `/videos/` ≤ 60, cuenta en `noindex`, migas localizadas, `llms.txt` con sección de guías, `og:image` por defecto (`assets/og-noempesquen.png`, generada con `scripts/genera-og.mjs`) y 404 localizada ES/CA.
 - Accesibilidad: `<h1>` oculto en el HTML del simulador, `.nep-carrusel__controls[hidden]`; axe sin violaciones en 16 páginas de producción.
-- Complianz: asistente completado (UE/RGPD, sin escáner ni cookiedatabase, sin estadísticas), banner activo con textos en catalán. **Limitación:** la versión gratuita usa un solo idioma, así que en `/` (ES) el banner sale en catalán.
+- Complianz: asistente completado (UE/RGPD, sin escáner ni cookiedatabase, sin estadísticas), banner activo con textos en catalán. La versión gratuita usa un solo idioma; el banner en español lo da `includes/complianz-idioma.php` (filtro `cmplz_cookiebanner_settings`).
 - Despliegue: `.htaccess` sigue con 302 a propósito (cambiar a 301 es difícil de revertir en clientes); las URLs absolutas `https://` en el bloque `nep-i18n` siguen pendientes.
 - `npm audit`: las 19 alertas de Dependabot son devDependencies y no entran en el zip; quedan ~7 sin parche en rango.
 
@@ -83,7 +83,6 @@ Requisitos del PDF del profesor, independientes del concurso.
 - Cuenta de administrador para el profesorado (**lo último**, falta el email).
 - Wordfence: Edu debe pegar la clave de licencia gratuita («Install an existing license»); luego revisar el firewall.
 - Tawk.to: widget creado en su panel; falta activar el plugin, excluir el simulador y condicionarlo al consentimiento (Complianz no lo trae en su lista: hay que bloquearlo con `data-category`/filtro propio).
-- Banner de Complianz en español (plugin propio con filtro de textos por idioma).
 - Logos oficiales para el pie (hoy son tarjetas con texto).
 - Páginas antiguas (patrones sin `post_content`): Yoast las ve casi vacías, no saldrán en verde.
 - Categorías/etiquetas: no hay entradas; opcional según el PDF.
