@@ -217,7 +217,79 @@ add_filter(
 	2
 );
 
-/** Sense TSF: etiquetes `og:video*` i JSON-LD (`VideoObject` + molla de pa) a `wp_head`. */
+/*
+ * Yoast SEO: mateixa feina que amb TSF, amb els filtres de Yoast (`wpseo_*`).
+ * Yoast emet el títol, la descripció, el `og:type` i el JSON-LD (amb el `BreadcrumbList`);
+ * aquí només s'hi canvia el que cal i s'hi afegeix el `VideoObject` al `@graph`.
+ */
+
+/** Títol del llistat (Yoast hi afegeix la marca a la seva plantilla; aquí es posa a mà). */
+add_filter(
+	'wpseo_title',
+	static function ( $titol ) {
+		if ( null !== nep_seo_videos_llistat() ) {
+			return __( 'Vídeos sobre estafes digitals amb subtítols', 'noempesquen' ) . ' - ' . get_bloginfo( 'name' );
+		}
+		return $titol;
+	}
+);
+
+/** Meta description del llistat (només si Yoast no en té cap). */
+add_filter(
+	'wpseo_metadesc',
+	static function ( $descripcio ) {
+		if ( '' === trim( (string) $descripcio ) && null !== nep_seo_videos_llistat() ) {
+			return __( 'Vídeos curts amb subtítols i transcripció per aprendre a detectar estafes digitals abans que et pesquin. Després, practica al simulador.', 'noempesquen' );
+		}
+		return $descripcio;
+	}
+);
+
+/** `og:type` = `video.other` a les filles de vídeo. */
+add_filter(
+	'wpseo_opengraph_type',
+	static function ( $tipus ) {
+		$video = nep_seo_video_actual();
+		if ( $video ) {
+			$parells = nep_video_og( $video );
+			return isset( $parells[0][1] ) ? (string) $parells[0][1] : $tipus;
+		}
+		return $tipus;
+	}
+);
+
+/** Pòster com a imatge social de les filles (al capdavant de les `og:image`). */
+add_filter(
+	'wpseo_add_opengraph_images',
+	static function ( $contenidor ) {
+		$video = nep_seo_video_actual();
+		if ( $video && $video['poster_id'] > 0 && is_object( $contenidor ) && method_exists( $contenidor, 'add_image_by_id' ) ) {
+			$contenidor->add_image_by_id( (int) $video['poster_id'] );
+		}
+		return $contenidor;
+	}
+);
+
+/** `VideoObject` al `@graph` de Yoast (mai un segon `<script>`). */
+add_filter(
+	'wpseo_schema_graph',
+	static function ( $graf ) {
+		$video = is_array( $graf ) ? nep_seo_video_actual() : null;
+		$obj   = $video ? nep_seo_video_objecte( $video ) : null;
+		if ( $obj ) {
+			$graf[] = $obj;
+		}
+		return $graf;
+	}
+);
+
+/**
+ * Els sitemaps els fa el nucli de WordPress amb un proveïdor per idioma (seo-idioma.php):
+ * Yoast no els ha de generar (si ho fes, desactivaria `wp-sitemap.xml`).
+ */
+add_filter( 'wpseo_enable_xml_sitemap', '__return_false' );
+
+/** Sense TSF: etiquetes `og:video*` i JSON-LD (`VideoObject` + molla de pa) a `wp_head`. Amb Yoast, només `og:video*`. */
 add_action(
 	'wp_head',
 	static function () {
@@ -227,6 +299,12 @@ add_action(
 		$video = nep_seo_video_actual();
 		$obj   = $video ? nep_seo_video_objecte( $video ) : null;
 		if ( ! $video || ! $obj ) {
+			return;
+		}
+		if ( defined( 'WPSEO_VERSION' ) ) {
+			foreach ( array_slice( nep_video_og( $video ), 1 ) as $par ) {
+				printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $par[0] ), esc_attr( $par[1] ) );
+			}
 			return;
 		}
 		foreach ( nep_video_og( $video ) as $par ) {
