@@ -759,3 +759,18 @@ msgstr "Diapositiva anterior"
 msgctxt "tema"
 msgid "Diapositiva següent"
 msgstr "Diapositiva siguiente"
+
+#: themes/noempesquen/patterns/404.php
+msgctxt "tema"
+msgid "No s'ha trobat la pàgina"
+msgstr "No se ha encontrado la página"
+
+#: themes/noempesquen/patterns/404.php
+msgctxt "tema"
+msgid "L'adreça no existeix o la pàgina s'ha mogut. No passa res: torna a l'inici o entra a jugar."
+msgstr "La dirección no existe o la página se ha movido. No pasa nada: vuelve al inicio o entra a jugar."
+
+#: themes/noempesquen/patterns/404.php
+msgctxt "tema"
+msgid "Torna a l'inici"
+msgstr "Vuelve al inicio"

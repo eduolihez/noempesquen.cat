@@ -491,6 +491,14 @@ msgstr "No se ha podido leer el resumen."
 msgid "No s'ha trobat la missió."
 msgstr "No se ha encontrado la misión."
 
+#: includes/seo-idioma.php
+msgid "No et deixis pescar. Un simulador per aprendre a reconèixer estafes digitals."
+msgstr "No te dejes pescar. Un simulador para aprender a reconocer estafas digitales."
+
+#: includes/seo-idioma.php
+msgid "No s'ha trobat la pàgina"
+msgstr "No se ha encontrado la página"
+
 #: includes/video-nucli.php:67
 #, js-format
 msgid "%d h"
@@ -3371,6 +3379,21 @@ msgstr "Guion rellenado con la plantilla y el id «%s». Revísalo y guarda el b
 #: src/editor-missio/index.js:326
 msgid "Guió importat. Revisa els errors abans de desar."
 msgstr "Guion importado. Revisa los errores antes de guardar."
+
+#: themes/noempesquen/patterns/404.php
+msgctxt "tema"
+msgid "No s'ha trobat la pàgina"
+msgstr "No se ha encontrado la página"
+
+#: themes/noempesquen/patterns/404.php
+msgctxt "tema"
+msgid "L'adreça no existeix o la pàgina s'ha mogut. No passa res: torna a l'inici o entra a jugar."
+msgstr "La dirección no existe o la página se ha movido. No pasa nada: vuelve al inicio o entra a jugar."
+
+#: themes/noempesquen/patterns/404.php
+msgctxt "tema"
+msgid "Torna a l'inici"
+msgstr "Vuelve al inicio"
 
 #: themes/noempesquen/patterns/capcalera.php:14 themes/noempesquen/patterns/com-funciona.php:24 themes/noempesquen/patterns/peu.php:14 themes/noempesquen/patterns/portada.php:54
 msgctxt "tema"

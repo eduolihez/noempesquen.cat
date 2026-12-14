@@ -135,4 +135,22 @@ final class SeoIdiomaNucliTest extends TestCase {
 		$this->assertSame( 'es_ES', nep_seo_og_locale( 'es' ) );
 		$this->assertSame( 'ca_ES', nep_seo_og_locale( 'ca' ) );
 	}
+
+	public function test_imatge_og_per_defecte(): void {
+		$imatge = nep_seo_og_imatge_defecte( 'https://noempesquen.cat/wp-content/themes/noempesquen/assets/og-noempesquen.png', 'Alt' );
+		$this->assertSame( 1200, $imatge['width'] );
+		$this->assertSame( 630, $imatge['height'] );
+		$this->assertSame( 'image/png', $imatge['type'] );
+		$this->assertSame( 'Alt', $imatge['alt'] );
+		$this->assertStringEndsWith( 'og-noempesquen.png', $imatge['url'] );
+	}
+
+	public function test_titol_404_conserva_el_nom_del_lloc(): void {
+		$this->assertSame( 'No se ha encontrado la página - No em pesquen', nep_seo_titol_404( 'No se ha encontrado la página', 'No s’ha trobat la pàgina - No em pesquen', 'Altre' ) );
+		// Nom amb guió: s'agafa el que hi ha després de l'últim « - ».
+		$this->assertSame( 'T - Nom', nep_seo_titol_404( 'T', 'X - Y - Nom', '' ) );
+		// Sense nom al títol actual: el del lloc; sense cap nom, només el títol.
+		$this->assertSame( 'T - Lloc', nep_seo_titol_404( 'T', 'Sense separador', 'Lloc' ) );
+		$this->assertSame( 'T', nep_seo_titol_404( 'T', 'Sense separador', '' ) );
+	}
 }
