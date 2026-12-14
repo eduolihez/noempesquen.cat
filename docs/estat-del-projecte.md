@@ -60,6 +60,28 @@ Estado a 2026-11-03. Sin mergear a `master`.
 - Despliegue: zip → migración → smoke sin 301 → 301 → purga Varnish → smoke completo.
 - Pendiente de código: `PENDENT.md` de `missions/es/` no existe en el repo (TODO); bundle +~100 KB (valorar `import()` por idioma); aviso de idioma del simulador siempre en catalán; `Vary: X-Nep-Lang` ya está en las respuestas REST.
 
+## Mínimos del profesorado RA3/RA7 (2026-12-14, desplegado: tema 0.4.0 + plugin)
+
+Requisitos del PDF del profesor, independientes del concurso.
+
+- **Plugins en producción:** Yoast SEO (sustituye a The SEO Framework, que sigue instalado y desactivado), Antispam Bee, Wordfence, Complianz, WP Dark Mode, UpdraftPlus. Tawk.to instalado y **sin activar**.
+- **i18n:** se mantiene el sistema propio ES/CA (`nep_pagines()`), no un plugin multilingüe. Explicarlo al profesor.
+- **Páginas nuevas (7 × ES/CA):** `tipus`, `senyals`, `que-fer`, `preguntes`, `recursos`, `privacitat`, `cookies`. Contenido en bloques de `includes/pagines-contingut.php`, plantilla `page-guia`. La migración (`NEP_VERSIO_PAGINES = 3`) solo crea las que faltan y rellena la meta description de Yoast en las existentes si está vacía.
+- **Portada:** carrusel «Les estafes més habituals» (`assets/carrusel.js`, sin autoplay). **Pie:** columnas de enlaces + entidades de confianza (texto, no logos oficiales).
+- **Dark Mode:** oculto en el simulador por código (`includes/extensions-externes.php`).
+- **Backup:** UpdraftPlus, copia completa en el servidor antes de cada despliegue. Zips de rollback en `dist/*.anterior-*.zip`.
+
+### Pendiente de este bloque
+
+- Cuenta de administrador para el profesorado (**lo último**, falta el email).
+- Wordfence: registrar licencia (pide email y aceptar términos).
+- Complianz: asistente con datos legales (titular, dirección) y banner. Sin él no hay banner de cookies.
+- Tawk.to: crear cuenta y widget; activar, excluir el simulador y condicionarlo al consentimiento.
+- Logos oficiales para el pie (hoy son tarjetas con texto).
+- Páginas antiguas (patrones sin `post_content`): Yoast las ve casi vacías, no saldrán en verde.
+- Categorías/etiquetas: no hay entradas; opcional según el PDF.
+- El simulador no tiene `<h1>` en el HTML servido (preexistente, la app pinta los títulos).
+
 ## Pendientes conocidos
 
 ### Pendiente tras la página de vídeos (rama `feat/videos`)
