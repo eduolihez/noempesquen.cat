@@ -476,7 +476,7 @@ function nep_video_og( array $d ): array {
 /**
  * Text de `llms.txt` (Markdown): web, vídeos publicats i simulador.
  *
- * @param array $d `{nom, resum, videos: [{titol, url}], url_videos, url_simulador}`.
+ * @param array $d `{nom, resum, videos: [{titol, url}], url_videos, url_simulador, pagines?: [{titol, url, resum}]}`.
  * @return string
  */
 function nep_llms_text( array $d ): string {
@@ -488,6 +488,14 @@ function nep_llms_text( array $d ): string {
 	$t .= "## Vídeos\n\n- [" . __( 'Tots els vídeos', 'noempesquen' ) . '](' . (string) ( $d['url_videos'] ?? '' ) . ")\n";
 	foreach ( (array) ( $d['videos'] ?? array() ) as $v ) {
 		$t .= '- [' . str_replace( array( '[', ']' ), '', (string) $v['titol'] ) . '](' . (string) $v['url'] . ")\n";
+	}
+	$pagines = (array) ( $d['pagines'] ?? array() );
+	if ( $pagines ) {
+		$t .= "\n## " . __( 'Guia', 'noempesquen' ) . "\n\n";
+		foreach ( $pagines as $p ) {
+			$resum = trim( (string) ( $p['resum'] ?? '' ) );
+			$t    .= '- [' . str_replace( array( '[', ']' ), '', (string) $p['titol'] ) . '](' . (string) $p['url'] . ')' . ( '' !== $resum ? ': ' . $resum : '' ) . "\n";
+		}
 	}
 	return $t;
 }

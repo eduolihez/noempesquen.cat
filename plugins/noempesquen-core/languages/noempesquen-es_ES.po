@@ -18,8 +18,11 @@ msgstr "Todavía no hay ningún vídeo. Aquí encontrarás vídeos cortos con su
 msgid "Mentrestant, prova el simulador"
 msgstr "Mientras tanto, prueba el simulador"
 
-msgid "Vídeos sobre estafes digitals amb subtítols"
-msgstr "Vídeos sobre estafas digitales con subtítulos"
+msgid "Vídeos d’estafes digitals subtitulats"
+msgstr "Vídeos de estafas digitales subtitulados"
+
+msgid "Guia"
+msgstr "Guía"
 
 msgid "Vídeos curts amb subtítols i transcripció per aprendre a detectar estafes digitals abans que et pesquin. Després, practica al simulador."
 msgstr "Vídeos cortos con subtítulos y transcripción para aprender a detectar estafas digitales antes de que te pesquen. Después, practica en el simulador."

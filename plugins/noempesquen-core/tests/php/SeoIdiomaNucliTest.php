@@ -25,6 +25,13 @@ final class SeoIdiomaNucliTest extends TestCase {
 		return 'https://noempesquen.cat' . nep_ruta_idioma( nep_ruta_pagina( $clau, $idioma ), $idioma );
 	}
 
+	public function test_nomes_el_compte_es_noindex(): void {
+		$this->assertTrue( nep_seo_es_noindex( 'compte' ) );
+		foreach ( array_keys( nep_pagines() ) as $clau ) {
+			$this->assertSame( 'compte' === $clau, nep_seo_es_noindex( $clau ) );
+		}
+	}
+
 	public function test_portada_i_pagina_ca_son_inici(): void {
 		$this->assertSame( array( 'clau' => 'inici', 'idioma' => 'es' ), nep_seo_pagina( 'inicio', '', true ) );
 		$this->assertSame( array( 'clau' => 'inici', 'idioma' => 'ca' ), nep_seo_pagina( 'ca', '', false ) );

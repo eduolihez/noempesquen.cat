@@ -43,7 +43,7 @@ class Nep_Sitemap_Idioma extends WP_Sitemaps_Provider {
 		}
 		$llista = array();
 		foreach ( array_keys( nep_pagines() ) as $clau ) {
-			$post = nep_seo_post( $clau, $this->idioma );
+			$post = nep_seo_es_noindex( $clau ) ? null : nep_seo_post( $clau, $this->idioma );
 			if ( ! $post ) {
 				continue;
 			}

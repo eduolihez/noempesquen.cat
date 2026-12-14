@@ -358,5 +358,13 @@ Un & dos", nep_video_transcripcio_text( $blocs ) );
 > R", $t );
 		$this->assertStringContainsString( '- [A x](https://e.cat/v/a/)', $t );
 		$this->assertStringContainsString( '(https://e.cat/s/)', $t );
+		$this->assertStringNotContainsString( '## Guia', $t );
+	}
+
+	public function test_llms_text_amb_guia() {
+		$t = nep_llms_text( array( 'nom' => 'Web', 'pagines' => array( array( 'titol' => 'Senyals [!]', 'url' => 'https://e.cat/g/', 'resum' => 'Resum.' ), array( 'titol' => 'Sense resum', 'url' => 'https://e.cat/h/' ) ) ) );
+		$this->assertStringContainsString( '## Guia', $t );
+		$this->assertStringContainsString( "- [Senyals !](https://e.cat/g/): Resum.\n", $t );
+		$this->assertStringContainsString( "- [Sense resum](https://e.cat/h/)\n", $t );
 	}
 }

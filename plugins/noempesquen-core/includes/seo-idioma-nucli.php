@@ -166,3 +166,13 @@ function nep_seo_alternates( array $urls ): array {
 function nep_seo_og_locale( string $idioma ): string {
 	return 'ca' === $idioma ? 'ca_ES' : 'es_ES';
 }
+
+/**
+ * Pàgines del mapa que no s'indexen ni van als sitemaps (compte del jugador).
+ *
+ * @param string $clau Clau de nep_pagines().
+ * @return bool
+ */
+function nep_seo_es_noindex( string $clau ): bool {
+	return 'compte' === $clau;
+}

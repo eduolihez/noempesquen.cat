@@ -542,7 +542,10 @@ msgid "No s'ha trobat la missió."
 msgstr ""
 
 #: includes/seo-videos.php:104
-msgid "Vídeos sobre estafes digitals amb subtítols"
+msgid "Vídeos d’estafes digitals subtitulats"
+msgstr ""
+
+msgid "Guia"
 msgstr ""
 
 #: includes/seo-videos.php:117

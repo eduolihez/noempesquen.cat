@@ -150,7 +150,7 @@ function nep_seo_pagina_actual(): ?array {
 
 /**
  * `<link rel="alternate" hreflang>` i `og:locale:alternate` a les pàgines amb equivalent.
- * Sense The SEO Framework, també `og:locale`.
+ * Sense The SEO Framework ni Yoast, també `og:locale`.
  */
 add_action(
 	'wp_head',
@@ -173,7 +173,8 @@ add_action(
 		foreach ( $alternates as $enllac ) {
 			printf( '<link rel="alternate" hreflang="%s" href="%s">' . "\n", esc_attr( $enllac['hreflang'] ), esc_url( $enllac['href'] ) );
 		}
-		if ( ! defined( 'THE_SEO_FRAMEWORK_VERSION' ) ) {
+		// TSF i Yoast ja emeten `og:locale` (Yoast, corregit amb `wpseo_og_locale` més avall).
+		if ( ! defined( 'THE_SEO_FRAMEWORK_VERSION' ) && ! defined( 'WPSEO_VERSION' ) ) {
 			printf( '<meta property="og:locale" content="%s">' . "\n", esc_attr( nep_seo_og_locale( $pagina['idioma'] ) ) );
 		}
 		if ( $parella ) {
@@ -276,5 +277,53 @@ add_action(
 		foreach ( nep_idiomes() as $idioma ) {
 			wp_register_sitemap_provider( $idioma, new Nep_Sitemap_Idioma( $idioma ) );
 		}
+	}
+);
+
+/*
+ * Yoast SEO (`WPSEO_VERSION`): un únic `og:locale` per pàgina, el de l'idioma de la petició
+ * (`es_ES`|`ca_ES`); Yoast el treu de la configuració del lloc i en sortia un de fals.
+ */
+add_filter(
+	'wpseo_og_locale',
+	static function () {
+		return nep_seo_og_locale( nep_idioma_actual() );
+	}
+);
+
+/** Pàgina de compte (`/cuenta/`, `/ca/compte/`): `noindex, follow` per a Yoast i per al nucli. */
+add_filter(
+	'wpseo_robots_array',
+	static function ( $robots ) {
+		$pagina = nep_seo_pagina_actual();
+		if ( is_array( $robots ) && $pagina && nep_seo_es_noindex( $pagina['clau'] ) ) {
+			$robots['index']  = 'noindex';
+			$robots['follow'] = 'follow';
+		}
+		return $robots;
+	}
+);
+
+add_filter(
+	'wp_robots',
+	static function ( $robots ) {
+		$pagina = nep_seo_pagina_actual();
+		if ( is_array( $robots ) && $pagina && nep_seo_es_noindex( $pagina['clau'] ) ) {
+			unset( $robots['index'] );
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+);
+
+/** Molla de pa de Yoast: l'inici surt amb el text de la configuració (en català); es tradueix. */
+add_filter(
+	'wpseo_breadcrumb_links',
+	static function ( $molla ) {
+		if ( is_array( $molla ) && isset( $molla[0] ) && is_array( $molla[0] ) ) {
+			$molla[0]['text'] = __( 'Inici', 'noempesquen' );
+		}
+		return $molla;
 	}
 );

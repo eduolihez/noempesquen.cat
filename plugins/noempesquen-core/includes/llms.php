@@ -31,11 +31,26 @@ add_action(
 				);
 			}
 		}
+		// Pàgines de la guia: títol (el de la pàgina publicada) i resum (l'extracte) en l'idioma del fitxer.
+		$guia    = nep_pagines_contingut();
+		$pagines = array();
+		foreach ( array( 'tipus', 'senyals', 'que-fer', 'preguntes', 'recursos' ) as $clau ) {
+			$post = nep_seo_post( $clau, $idioma );
+			if ( ! $post || ! isset( $guia[ $clau ] ) ) {
+				continue;
+			}
+			$pagines[] = array(
+				'titol' => wp_strip_all_tags( get_the_title( $post ) ),
+				'url'   => nep_url_pagina( $clau, $idioma ),
+				'resum' => (string) ( $guia[ $clau ]['extracte'][ $idioma ] ?? '' ),
+			);
+		}
 		$text = nep_llms_text(
 			array(
 				'nom'           => get_bloginfo( 'name' ),
 				'resum'         => __( 'Simulador gratuït d’estafes digitals per aprendre a detectar-les, amb vídeos curts subtitulats.', 'noempesquen' ),
 				'videos'        => $videos,
+				'pagines'       => $pagines,
 				'url_videos'    => nep_url_pagina( 'videos', $idioma ),
 				'url_simulador' => nep_url_pagina( 'simulador', $idioma ),
 			)

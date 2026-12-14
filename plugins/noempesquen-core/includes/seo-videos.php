@@ -101,7 +101,7 @@ add_filter(
 	'the_seo_framework_title_from_custom_field',
 	static function ( $titol, $args = null ) {
 		if ( '' === (string) $titol && null !== nep_seo_videos_llistat( is_array( $args ) ? $args : null ) ) {
-			return __( 'Vídeos sobre estafes digitals amb subtítols', 'noempesquen' );
+			return __( 'Vídeos d’estafes digitals subtitulats', 'noempesquen' );
 		}
 		return $titol;
 	},
@@ -228,7 +228,7 @@ add_filter(
 	'wpseo_title',
 	static function ( $titol ) {
 		if ( null !== nep_seo_videos_llistat() ) {
-			return __( 'Vídeos sobre estafes digitals amb subtítols', 'noempesquen' ) . ' - ' . get_bloginfo( 'name' );
+			return __( 'Vídeos d’estafes digitals subtitulats', 'noempesquen' ) . ' - ' . get_bloginfo( 'name' );
 		}
 		return $titol;
 	}
