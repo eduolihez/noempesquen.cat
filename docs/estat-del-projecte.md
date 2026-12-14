@@ -65,9 +65,9 @@ Requisitos del PDF del profesor, independientes del concurso.
 - **Plugins en producción:** Yoast SEO (sustituye a The SEO Framework, que sigue instalado y desactivado), Antispam Bee, Wordfence, Complianz, WP Dark Mode, UpdraftPlus. Tawk.to instalado y **sin activar**.
 - **i18n:** se mantiene el sistema propio ES/CA (`nep_pagines()`), no un plugin multilingüe. Explicarlo al profesor.
 - **Páginas nuevas (7 × ES/CA):** `tipus`, `senyals`, `que-fer`, `preguntes`, `recursos`, `privacitat`, `cookies`. Contenido en bloques de `includes/pagines-contingut.php`, plantilla `page-guia`. La migración (`NEP_VERSIO_PAGINES = 3`) solo crea las que faltan y rellena la meta description de Yoast en las existentes si está vacía.
-- **Portada:** carrusel «Les estafes més habituals» (`assets/carrusel.js`, sin autoplay). **Pie:** columnas de enlaces + entidades de confianza (texto, no logos oficiales).
+- **Portada:** carrusel «Les estafes més habituals» (`assets/carrusel.js`, sin autoplay). **Pie:** columnas de enlaces + entidades de confianza. Si existe `assets/img/entitats/<clau>.(svg|png|webp|gif)` se muestra el logotipo; si no, la marca en texto. Hoy: INCIBE (web de INCIBE), Mossos (identitatcorporativa.gencat.cat) y APDCAT (Wikimedia Commons, igual al de su web); OSI (integrada en INCIBE) y Wapps .cat (sin logotipo público) en texto.
 - **Dark Mode:** oculto en el simulador por código (`includes/extensions-externes.php`).
-- **Backup:** UpdraftPlus, copia completa en el servidor antes de cada despliegue. Zips de rollback en `dist/*.anterior-*.zip`.
+- **Backup:** UpdraftPlus, copia completa en el servidor antes de cada despliegue. Zips de rollback en `.claude/rollback/` (ignorado por git; `npm run empaqueta` vacía `dist/`).
 
 ### Hecho el 2026-12-14 (ronda 2, desplegado)
 
@@ -83,8 +83,8 @@ Requisitos del PDF del profesor, independientes del concurso.
 ### Pendiente de este bloque
 
 - Cuenta de administrador para el profesorado (**lo último**, falta el email).
-- Wordfence: Edu debe pegar la clave de licencia gratuita («Install an existing license»); luego revisar el firewall.
-- Logos oficiales para el pie (hoy son tarjetas con texto).
+- Wordfence: licencia gratuita activa; el firewall está en modo aprendizaje hasta el 2026-12-21 y luego bloquea solo. Queda opcional «optimizar» el WAF (toca `.user.ini`/`.htaccess`) y la actualización a WordPress 7.2 (con backup antes).
+- Logo de Wapps .cat: no hay archivo público; ponerlo como `assets/img/entitats/wapps.(svg|png)` si lo envía la organización.
 - Páginas antiguas (patrones sin `post_content`): Yoast las ve casi vacías, no saldrán en verde.
 - Categorías/etiquetas: no hay entradas; opcional según el PDF.
 
