@@ -234,7 +234,9 @@ async function sensePistes( page, vist, valors, { dom = true } = {} ) {
 	const text = dom
 		? ( await page.content() ).replace( /<style[\s\S]*?<\/style>/gi, '' )
 		: '';
-	const registre = vist();
+	// Sense els hashes `ver=` dels fitxers del build: un valor curt (un CVC)
+	// hi pot coincidir per casualitat i canvia a cada compilació.
+	const registre = vist().replace( /([?&]ver=)[0-9a-f]+/gi, '$1' );
 	for ( const valor of valors ) {
 		expect( emmagatzemat ).not.toContain( valor );
 		expect( registre ).not.toContain( valor );
