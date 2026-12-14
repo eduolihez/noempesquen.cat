@@ -71,14 +71,14 @@ Requisitos del PDF del profesor, independientes del concurso.
 
 ### Hecho el 2026-12-14 (ronda 2, desplegado)
 
-- Search Console: propiedad `https://noempesquen.cat/` verificada con la meta de Yoast; `wp-sitemap.xml` enviado (estado «No se ha podido obtener» al principio, normal; revisar en unos días). Para que Google verificase hubo que tratar `Google-Site-Verification` e `InspectionTool` como robots en la redirección de idioma.
+- Search Console: propiedad `https://noempesquen.cat/` verificada con la meta de Yoast; `wp-sitemap.xml` enviado y en estado Valid (28 URLs, 0 errores, 2026-12-15). Para que Google verificase hubo que tratar `Google-Site-Verification` e `InspectionTool` como robots en la redirección de idioma.
 - SEO: un solo `og:locale`, títulos de `/videos/` ≤ 60, cuenta en `noindex`, migas localizadas, `llms.txt` con sección de guías, `og:image` por defecto (`assets/og-noempesquen.png`, generada con `scripts/genera-og.mjs`) y 404 localizada ES/CA.
 - Accesibilidad: `<h1>` oculto en el HTML del simulador, `.nep-carrusel__controls[hidden]`; axe sin violaciones en 16 páginas de producción.
 - Complianz: asistente completado (UE/RGPD, sin escáner ni cookiedatabase, sin estadísticas), banner activo con textos en catalán. La versión gratuita usa un solo idioma; el banner en español lo da `includes/complianz-idioma.php` (filtro `cmplz_cookiebanner_settings`).
 - Despliegue: `.htaccess` sigue con 302 a propósito (cambiar a 301 es difícil de revertir en clientes); las URLs absolutas `https://` en el bloque `nep-i18n` siguen pendientes.
-- `npm audit`: las 19 alertas de Dependabot son devDependencies y no entran en el zip; quedan ~7 sin parche en rango.
+- Dependabot: `npm audit --omit=dev` da 0. Las 8 alertas que quedaban eran de devDependencies y necesitan un salto mayor (`--force`); descartadas con comentario (`tolerable_risk`). Revisar al subir la toolchain.
 
-- Tawk.to: chat activo con `includes/xat.php` (sin el plugin oficial, que sigue sin activar): solo se carga con la galleta `cmplz_marketing=allow` y nunca en el simulador ni en el admin. Pendiente en su panel: idioma del widget (inglés) y horario.
+- Tawk.to: chat activo con `includes/xat.php` (sin el plugin oficial, que sigue sin activar): solo se carga con la galleta `cmplz_marketing=allow` y nunca en el simulador ni en el admin. Idioma del widget en catalán; sin horario (sin agentes conectados, Tawk muestra el formulario fuera de línea).
 
 ### Pendiente de este bloque
 
