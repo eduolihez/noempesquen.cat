@@ -78,11 +78,12 @@ Requisitos del PDF del profesor, independientes del concurso.
 - Despliegue: `.htaccess` sigue con 302 a propósito (cambiar a 301 es difícil de revertir en clientes); las URLs absolutas `https://` en el bloque `nep-i18n` siguen pendientes.
 - `npm audit`: las 19 alertas de Dependabot son devDependencies y no entran en el zip; quedan ~7 sin parche en rango.
 
+- Tawk.to: chat activo con `includes/xat.php` (sin el plugin oficial, que sigue sin activar): solo se carga con la galleta `cmplz_marketing=allow` y nunca en el simulador ni en el admin. Pendiente en su panel: idioma del widget (inglés) y horario.
+
 ### Pendiente de este bloque
 
 - Cuenta de administrador para el profesorado (**lo último**, falta el email).
 - Wordfence: Edu debe pegar la clave de licencia gratuita («Install an existing license»); luego revisar el firewall.
-- Tawk.to: widget creado en su panel; falta activar el plugin, excluir el simulador y condicionarlo al consentimiento (Complianz no lo trae en su lista: hay que bloquearlo con `data-category`/filtro propio).
 - Logos oficiales para el pie (hoy son tarjetas con texto).
 - Páginas antiguas (patrones sin `post_content`): Yoast las ve casi vacías, no saldrán en verde.
 - Categorías/etiquetas: no hay entradas; opcional según el PDF.
