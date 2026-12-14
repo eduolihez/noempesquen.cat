@@ -27,13 +27,14 @@ $nep_projecte = array(
 	array( nep_tema_url( 'privacitat' ), _x( 'Política de privacitat', 'tema', 'noempesquen' ) ),
 	array( nep_tema_url( 'cookies' ), _x( 'Política de galetes', 'tema', 'noempesquen' ) ),
 );
-// Entitats de confiança: enllaços externs. Els logotips oficials es poden substituir per les marques (assets/img).
+// Entitats de confiança: enllaços externs. Si hi ha el logotip oficial a assets/img/entitats/<clau>.(svg|png|webp|gif) es mostra;
+// si no, la marca en text.
 $nep_entitats = array(
-	array( 'https://www.incibe.es/', 'INCIBE', _x( 'Línia d\'ajuda en ciberseguretat 017', 'tema', 'noempesquen' ) ),
-	array( 'https://www.osi.es/', 'OSI', _x( 'Oficina de Seguretat de l\'Internauta', 'tema', 'noempesquen' ) ),
-	array( 'https://mossos.gencat.cat/ca/', 'Mossos', _x( 'Mossos d\'Esquadra', 'tema', 'noempesquen' ) ),
-	array( 'https://apdcat.gencat.cat/ca/inici/', 'APDCAT', _x( 'Autoritat Catalana de Protecció de Dades', 'tema', 'noempesquen' ) ),
-	array( 'https://wapps.cat/', 'Wapps .cat', _x( 'Premis Wapps .cat', 'tema', 'noempesquen' ) ),
+	array( 'https://www.incibe.es/', 'INCIBE', _x( 'Línia d\'ajuda en ciberseguretat 017', 'tema', 'noempesquen' ), 'incibe' ),
+	array( 'https://www.osi.es/', 'OSI', _x( 'Oficina de Seguretat de l\'Internauta', 'tema', 'noempesquen' ), 'osi' ),
+	array( 'https://mossos.gencat.cat/ca/', 'Mossos', _x( 'Mossos d\'Esquadra', 'tema', 'noempesquen' ), 'mossos' ),
+	array( 'https://apdcat.gencat.cat/ca/inici/', 'APDCAT', _x( 'Autoritat Catalana de Protecció de Dades', 'tema', 'noempesquen' ), 'apdcat' ),
+	array( 'https://wapps.cat/', 'Wapps .cat', _x( 'Premis Wapps .cat', 'tema', 'noempesquen' ), 'wapps' ),
 );
 $nep_nova = _x( '(s\'obre en una pestanya nova)', 'tema', 'noempesquen' );
 ?>
@@ -64,8 +65,18 @@ $nep_nova = _x( '(s\'obre en una pestanya nova)', 'tema', 'noempesquen' );
 <section class="nep-peu__entitats" aria-labelledby="nep-peu-entitats">
 <h2 class="nep-peu__titol" id="nep-peu-entitats"><?php echo esc_html_x( 'Entitats de confiança', 'tema', 'noempesquen' ); ?></h2>
 <ul class="nep-peu__logos">
-<?php foreach ( $nep_entitats as $nep_entitat ) : ?>
-<li><a class="nep-logo" href="<?php echo esc_url( $nep_entitat[0] ); ?>" target="_blank" rel="noopener noreferrer"><span class="nep-logo__marca" aria-hidden="true"><?php echo esc_html( $nep_entitat[1] ); ?></span><span class="nep-logo__nom"><?php echo esc_html( $nep_entitat[2] ); ?><span class="screen-reader-text"> <?php echo esc_html( $nep_nova ); ?></span></span></a></li>
+<?php
+foreach ( $nep_entitats as $nep_entitat ) :
+	$nep_logo_url = '';
+	foreach ( array( 'svg', 'png', 'webp', 'gif' ) as $nep_ext ) {
+		$nep_rel = 'assets/img/entitats/' . $nep_entitat[3] . '.' . $nep_ext;
+		if ( file_exists( get_theme_file_path( $nep_rel ) ) ) {
+			$nep_logo_url = get_theme_file_uri( $nep_rel );
+			break;
+		}
+	}
+	?>
+<li><a class="nep-logo" href="<?php echo esc_url( $nep_entitat[0] ); ?>" target="_blank" rel="noopener noreferrer"><?php if ( '' !== $nep_logo_url ) : ?><img class="nep-logo__img" src="<?php echo esc_url( $nep_logo_url ); ?>" alt="<?php echo esc_attr( $nep_entitat[1] ); ?>" height="40" loading="lazy" decoding="async"><?php else : ?><span class="nep-logo__marca" aria-hidden="true"><?php echo esc_html( $nep_entitat[1] ); ?></span><?php endif; ?><span class="nep-logo__nom"><?php echo esc_html( $nep_entitat[2] ); ?><span class="screen-reader-text"> <?php echo esc_html( $nep_nova ); ?></span></span></a></li>
 <?php endforeach; ?>
 </ul>
 </section>
