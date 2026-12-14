@@ -1348,3 +1348,9 @@ html {
 .nep-prosa blockquote p { font-family: var(--nep-rotul); font-weight: 800; font-size: 1.75rem; line-height: 1.15; }
 .nep-prosa blockquote cite { font-size: 1rem; font-style: normal; }
 .nep-prosa .wp-block-image img { display: block; width: 100%; height: auto; border: 2px solid var(--nep-tinta); }
+
+/* El chat en directe ocupa l'angle inferior dret: el commutador de mode fosc passa a l'esquerre. */
+.wp-dark-mode-floating-switch {
+	right: auto !important;
+	left: 20px !important;
+}
