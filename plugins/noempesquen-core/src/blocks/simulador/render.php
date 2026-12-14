@@ -32,5 +32,7 @@ if ( $nep_previsualitza && current_user_can( 'nep_gestiona_missions' ) && curren
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'nep-sim' ) ); ?>
 	data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+	<?php // El títol es queda a l'HTML servit; l'app el substitueix en muntar-se. ?>
+	<h1 class="screen-reader-text"><?php echo esc_html( get_the_title() ); ?></h1>
 	<noscript><?php esc_html_e( 'Cal JavaScript per fer servir el simulador.', 'noempesquen' ); ?></noscript>
 </div>

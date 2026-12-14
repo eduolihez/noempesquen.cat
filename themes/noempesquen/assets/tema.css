@@ -1300,6 +1300,8 @@ html {
 .nep-carrusel__mes a { color: var(--nep-mar); font-weight: 700; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
 
 .nep-carrusel__controls { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+.nep-carrusel__controls[hidden] { display: none; }
+.nep-carrusel__controls[hidden] { display: none; }
 
 .nep-carrusel__boto {
 	width: 2.75rem;
