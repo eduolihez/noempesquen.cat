@@ -31,9 +31,9 @@ $nep_projecte = array(
 // si no, la marca en text.
 $nep_entitats = array(
 	array( 'https://www.incibe.es/', 'INCIBE', _x( 'Línia d\'ajuda en ciberseguretat 017', 'tema', 'noempesquen' ), 'incibe' ),
-	array( 'https://www.osi.es/', 'OSI', _x( 'Oficina de Seguretat de l\'Internauta', 'tema', 'noempesquen' ), 'osi' ),
+	array( 'https://www.incibe.es/ciudadania', 'OSI', _x( 'Oficina de Seguretat de l\'Internauta', 'tema', 'noempesquen' ), 'osi' ),
 	array( 'https://mossos.gencat.cat/ca/', 'Mossos', _x( 'Mossos d\'Esquadra', 'tema', 'noempesquen' ), 'mossos' ),
-	array( 'https://apdcat.gencat.cat/ca/inici/', 'APDCAT', _x( 'Autoritat Catalana de Protecció de Dades', 'tema', 'noempesquen' ), 'apdcat' ),
+	array( 'https://www.apdcat.cat/ca', 'APDCAT', _x( 'Autoritat Catalana de Protecció de Dades', 'tema', 'noempesquen' ), 'apdcat' ),
 	array( 'https://wapps.cat/', 'Wapps .cat', _x( 'Premis Wapps .cat', 'tema', 'noempesquen' ), 'wapps' ),
 );
 $nep_nova = _x( '(s\'obre en una pestanya nova)', 'tema', 'noempesquen' );
