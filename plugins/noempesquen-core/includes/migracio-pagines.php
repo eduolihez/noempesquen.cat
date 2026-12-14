@@ -15,8 +15,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Versió de la migració de pàgines (opció `nep_versio_pagines`). */
-const NEP_VERSIO_PAGINES = 2;
+require_once __DIR__ . '/pagines-contingut.php';
+
+/** Versió de la migració de pàgines (opció `nep_versio_pagines`). La 3 afegeix la guia i les pàgines legals. */
+const NEP_VERSIO_PAGINES = 3;
 
 /**
  * Títol i contingut de cada pàgina per idioma. El contingut només cal on la plantilla
@@ -26,7 +28,7 @@ const NEP_VERSIO_PAGINES = 2;
  * @return array<string, array{titol: array{es: string, ca: string}, contingut: string}>
  */
 function nep_pagines_dades(): array {
-	return array(
+	$base = array(
 		'inici'        => array(
 			'titol'     => array(
 				'es' => 'Inicio',
@@ -84,6 +86,7 @@ function nep_pagines_dades(): array {
 			'contingut' => '',
 		),
 	);
+	return array_merge( $base, nep_pagines_contingut() );
 }
 
 /**
@@ -93,24 +96,138 @@ function nep_pagines_dades(): array {
  * @param string $titol     Títol.
  * @param string $contingut Contingut de blocs.
  * @param int    $pare      ID de la pàgina pare (0 = arrel).
+ * @param array  $extra     Camps addicionals de wp_insert_post (extracte, plantilla, meta_input…).
  * @return int ID o 0 si ha fallat.
  */
-function nep_crea_pagina( string $slug, string $titol, string $contingut, int $pare ): int {
+function nep_crea_pagina( string $slug, string $titol, string $contingut, int $pare, array $extra = array() ): int {
+	// La plantilla de bloc (theme.json) no la valida wp_insert_post: es desa com a meta després.
+	$plantilla = (string) ( $extra['page_template'] ?? '' );
+	unset( $extra['page_template'] );
 	$id = wp_insert_post(
 		wp_slash(
-			array(
-				'post_type'    => 'page',
-				'post_status'  => 'publish',
-				'post_name'    => $slug,
-				'post_title'   => $titol,
-				'post_content' => $contingut,
-				'post_parent'  => $pare,
-				'post_author'  => 0,
+			array_merge(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_name'    => $slug,
+					'post_title'   => $titol,
+					'post_content' => $contingut,
+					'post_parent'  => $pare,
+					'post_author'  => 0,
+				),
+				$extra
 			)
 		),
 		true
 	);
-	return is_wp_error( $id ) ? 0 : (int) $id;
+	if ( is_wp_error( $id ) ) {
+		return 0;
+	}
+	if ( '' !== $plantilla ) {
+		update_post_meta( (int) $id, '_wp_page_template', $plantilla );
+	}
+	return (int) $id;
+}
+
+/**
+ * Contingut d'una pàgina en un idioma (un text comú o un per idioma).
+ *
+ * @param array  $dades  Entrada de nep_pagines_dades().
+ * @param string $idioma `es`|`ca`.
+ * @return string
+ */
+function nep_pagina_contingut( array $dades, string $idioma ): string {
+	$contingut = $dades['contingut'] ?? '';
+	return is_array( $contingut ) ? (string) ( $contingut[ $idioma ] ?? '' ) : (string) $contingut;
+}
+
+/**
+ * Camps addicionals en crear una pàgina de la guia: plantilla, extracte i metadades de Yoast
+ * (descripció i frase clau). Les pàgines amb pattern al tema no en porten.
+ *
+ * @param array  $dades  Entrada de nep_pagines_dades().
+ * @param string $idioma `es`|`ca`.
+ * @return array
+ */
+function nep_pagina_extra( array $dades, string $idioma ): array {
+	if ( empty( $dades['extracte'][ $idioma ] ) ) {
+		return array();
+	}
+	return array(
+		'post_excerpt'  => $dades['extracte'][ $idioma ],
+		'page_template' => NEP_PLANTILLA_GUIA,
+		'meta_input'    => array(
+			'_yoast_wpseo_metadesc' => $dades['extracte'][ $idioma ],
+			'_yoast_wpseo_focuskw'  => $dades['focus'][ $idioma ] ?? '',
+		),
+	);
+}
+
+/**
+ * Meta description (Yoast) de les pàgines que ja existien, per clau de nep_pagines().
+ *
+ * @return array<string, array{es: string, ca: string}>
+ */
+function nep_metadescripcions_base(): array {
+	return array(
+		'inici'        => array(
+			'es' => 'Simulador gratuito de estafas digitales: practica con mensajes, correos y páginas falsas y aprende a no caer. Sin riesgo.',
+			'ca' => 'Simulador gratuït d\'estafes digitals: practica amb missatges, correus i pàgines falses i aprèn a no caure-hi. Sense risc.',
+		),
+		'simulador'    => array(
+			'es' => 'Entra en el simulador: un ordenador y un móvil de mentira con mensajes que parecen reales. Decide qué haces y mira qué pasa.',
+			'ca' => 'Entra al simulador: un ordinador i un mòbil de mentida amb missatges que semblen reals. Decideix què fas i mira què passa.',
+		),
+		'com-funciona' => array(
+			'es' => 'Cómo funciona No em pesquen: elige una misión, mira los detalles del mensaje, decide y descubre las pistas de cada estafa.',
+			'ca' => 'Com funciona No em pesquen: tria una missió, mira els detalls del missatge, decideix i descobreix les pistes de cada estafa.',
+		),
+		'missions'     => array(
+			'es' => 'Diez misiones en tres niveles para practicar contra las estafas: correos, SMS, llamadas e inversiones falsas.',
+			'ca' => 'Deu missions en tres nivells per practicar contra les estafes: correus, SMS, trucades i inversions falses.',
+		),
+		'videos'       => array(
+			'es' => 'Vídeos cortos con subtítulos y transcripción para aprender a detectar estafas digitales antes de que te pesquen.',
+			'ca' => 'Vídeos curts amb subtítols i transcripció per aprendre a detectar estafes digitals abans que et pesquin.',
+		),
+		'compte'       => array(
+			'es' => 'Crea una cuenta opcional para guardar tu progreso, descargar tus datos o borrarlo todo cuando quieras.',
+			'ca' => 'Crea un compte opcional per guardar el teu progrés, descarregar les teves dades o esborrar-ho tot quan vulguis.',
+		),
+		'contacte'     => array(
+			'es' => 'Escríbenos si tienes una duda, una sugerencia o has encontrado un error en el simulador No em pesquen.',
+			'ca' => 'Escriu-nos si tens un dubte, un suggeriment o has trobat un error al simulador No em pesquen.',
+		),
+		'projecte'     => array(
+			'es' => 'Por qué existe No em pesquen, para quién es, cómo tratamos tus datos y el concurso Premios Wapps .cat 2026/27.',
+			'ca' => 'Per què existeix No em pesquen, per a qui és, com tractem les teves dades i el concurs Premis Wapps .cat 2026/27.',
+		),
+	);
+}
+
+/**
+ * Posa la meta description de Yoast a les pàgines que no en tenen (mai en trepitja una d'editada).
+ *
+ * @param int $id_pare ID de la pàgina `ca`.
+ * @return string[] Registre (només claus).
+ */
+function nep_omple_metadescripcions( int $id_pare ): array {
+	$registre = array();
+	foreach ( nep_metadescripcions_base() as $clau => $textos ) {
+		$slugs = nep_pagines()[ $clau ];
+		foreach ( array( 'es', 'ca' ) as $idioma ) {
+			if ( 'inici' === $clau ) {
+				$pagina = 'ca' === $idioma ? get_post( $id_pare ) : get_post( (int) get_option( 'page_on_front' ) );
+			} else {
+				$pagina = get_page_by_path( ( 'ca' === $idioma ? 'ca/' : '' ) . $slugs[ $idioma ] );
+			}
+			if ( $pagina instanceof WP_Post && '' === (string) get_post_meta( $pagina->ID, '_yoast_wpseo_metadesc', true ) ) {
+				update_post_meta( $pagina->ID, '_yoast_wpseo_metadesc', $textos[ $idioma ] );
+				$registre[] = 'descripcio:' . $clau . ':' . $idioma;
+			}
+		}
+	}
+	return $registre;
 }
 
 /**
@@ -139,8 +256,7 @@ function nep_migra_pagines(): array {
 		if ( 'inici' === $clau ) {
 			continue;
 		}
-		$titols    = $dades[ $clau ]['titol'];
-		$contingut = $dades[ $clau ]['contingut'];
+		$titols = $dades[ $clau ]['titol'];
 
 		// b) Catalana: filla de `ca`. Si n'hi ha una d'antiga a l'arrel (i no és la ES), es reparenta.
 		$cami_ca = 'ca/' . $slugs['ca'];
@@ -156,7 +272,7 @@ function nep_migra_pagines(): array {
 				);
 				$registre[] = ( is_wp_error( $ok ) ? 'error:' : 'reparentada:' ) . $cami_ca;
 			} else {
-				$id         = nep_crea_pagina( $slugs['ca'], $titols['ca'], $contingut, $id_pare );
+				$id         = nep_crea_pagina( $slugs['ca'], $titols['ca'], nep_pagina_contingut( $dades[ $clau ], 'ca' ), $id_pare, nep_pagina_extra( $dades[ $clau ], 'ca' ) );
 				$registre[] = ( $id ? 'creada:' : 'error:' ) . $cami_ca;
 			}
 		} elseif ( $slugs['ca'] !== $slugs['es'] && get_page_by_path( $slugs['ca'] ) ) {
@@ -165,7 +281,7 @@ function nep_migra_pagines(): array {
 
 		// c) Castellana a l'arrel, només si no existeix.
 		if ( ! get_page_by_path( $slugs['es'] ) ) {
-			$id         = nep_crea_pagina( $slugs['es'], $titols['es'], $contingut, 0 );
+			$id         = nep_crea_pagina( $slugs['es'], $titols['es'], nep_pagina_contingut( $dades[ $clau ], 'es' ), 0, nep_pagina_extra( $dades[ $clau ], 'es' ) );
 			$registre[] = ( $id ? 'creada:' : 'error:' ) . $slugs['es'];
 		}
 	}
@@ -184,7 +300,8 @@ function nep_migra_pagines(): array {
 		}
 	}
 
-	return $registre;
+	// e) Meta description de Yoast a les pàgines que no en tenen.
+	return array_merge( $registre, nep_omple_metadescripcions( (int) $id_pare ) );
 }
 
 /**

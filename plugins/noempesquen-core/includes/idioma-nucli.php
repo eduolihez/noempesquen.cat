@@ -194,6 +194,34 @@ function nep_pagines(): array {
 			'es' => 'sobre-el-proyecto',
 			'ca' => 'sobre-el-projecte',
 		),
+		'tipus'        => array(
+			'es' => 'tipos-de-estafas-digitales',
+			'ca' => 'tipus-destafes-digitals',
+		),
+		'senyals'      => array(
+			'es' => 'senales-de-alerta',
+			'ca' => 'senyals-dalerta',
+		),
+		'que-fer'      => array(
+			'es' => 'que-hacer-si-te-pescan',
+			'ca' => 'que-fer-si-et-pesquen',
+		),
+		'preguntes'    => array(
+			'es' => 'preguntas-frecuentes',
+			'ca' => 'preguntes-frequents',
+		),
+		'recursos'     => array(
+			'es' => 'recursos-y-ayuda',
+			'ca' => 'recursos-i-ajuda',
+		),
+		'privacitat'   => array(
+			'es' => 'politica-de-privacidad',
+			'ca' => 'politica-de-privacitat',
+		),
+		'cookies'      => array(
+			'es' => 'politica-de-cookies',
+			'ca' => 'politica-de-galetes',
+		),
 	);
 }
 

@@ -3724,6 +3724,166 @@ msgctxt "tema"
 msgid "Deu situacions, tres nivells. Cada una dura entre 4 i 6 minuts."
 msgstr "Diez situaciones, tres niveles. Cada una dura entre 4 y 6 minutos."
 
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Aprèn"
+msgstr "Aprende"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "El projecte"
+msgstr "El proyecto"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Entitats de confiança"
+msgstr "Entidades de confianza"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Tipus d'estafes"
+msgstr "Tipos de estafas"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Senyals d'alerta"
+msgstr "Señales de alerta"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Què fer si et pesquen"
+msgstr "Qué hacer si te pescan"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Preguntes freqüents"
+msgstr "Preguntas frecuentes"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Recursos i ajuda"
+msgstr "Recursos y ayuda"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Política de privacitat"
+msgstr "Política de privacidad"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Política de galetes"
+msgstr "Política de cookies"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Línia d'ajuda en ciberseguretat 017"
+msgstr "Línea de ayuda en ciberseguridad 017"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Oficina de Seguretat de l'Internauta"
+msgstr "Oficina de Seguridad del Internauta"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Mossos d'Esquadra"
+msgstr "Mossos d'Esquadra"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Autoritat Catalana de Protecció de Dades"
+msgstr "Autoridad Catalana de Protección de Datos"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "(s'obre en una pestanya nova)"
+msgstr "(se abre en una pestaña nueva)"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Phishing"
+msgstr "Phishing"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Smishing"
+msgstr "Smishing"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Vishing"
+msgstr "Vishing"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Falsa inversió"
+msgstr "Falsa inversión"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "El correu que sembla del teu banc i et porta a una pàgina falsa."
+msgstr "El correo que parece de tu banco y te lleva a una página falsa."
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "L'SMS que diu que el teu paquet està retingut i et fa pagar una taxa."
+msgstr "El SMS que dice que tu paquete está retenido y te hace pagar una tasa."
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "La trucada d'un «tècnic» que et demana un codi o una contrasenya."
+msgstr "La llamada de un «técnico» que te pide un código o una contraseña."
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Guanys enormes i sense risc: el truc perfecte per quedar-se els teus diners."
+msgstr "Ganancias enormes y sin riesgo: el truco perfecto para quedarse con tu dinero."
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Les estafes més habituals"
+msgstr "Las estafas más habituales"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Quatre enganys que et poden arribar qualsevol dia. Desplaça't i descobreix com funcionen."
+msgstr "Cuatro engaños que te pueden llegar cualquier día. Desplázate y descubre cómo funcionan."
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "carrusel"
+msgstr "carrusel"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Diapositives"
+msgstr "Diapositivas"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "diapositiva"
+msgstr "diapositiva"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "%1$d de %2$d"
+msgstr "%1$d de %2$d"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Llegeix-ne més"
+msgstr "Leer más"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Diapositiva anterior"
+msgstr "Diapositiva anterior"
+
+#: themes/noempesquen/patterns/peu.php themes/noempesquen/patterns/portada.php
+msgctxt "tema"
+msgid "Diapositiva següent"
+msgstr "Diapositiva siguiente"
+
 #: themes/noempesquen/patterns/peu.php:13
 msgctxt "tema"
 msgid "Simulador"

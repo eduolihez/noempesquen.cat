@@ -936,7 +936,7 @@ html {
 
 .nep-peu__dins {
 	display: grid;
-	grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+	grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr);
 	gap: 2rem 3rem;
 	padding-block: 3rem 2.5rem;
 }
@@ -982,6 +982,68 @@ html {
 	padding-top: 1.5rem;
 	border-top: 2px dashed rgb(255 255 255 / 0.4);
 	font-size: 1rem;
+}
+
+.nep-peu__titol {
+	margin: 0 0 0.5rem;
+	font-family: var(--nep-rotul);
+	font-weight: 800;
+	font-size: 1.25rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.nep-peu__nav .nep-peu__enllacos { flex-direction: column; flex-wrap: nowrap; }
+
+.nep-peu__entitats { grid-column: 1 / -1; }
+
+.nep-peu__logos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nep-peu a.nep-logo {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 0.35rem;
+	height: 100%;
+	padding: 0.85rem 1rem;
+	background: var(--nep-blanc);
+	color: var(--nep-port);
+	border: 2px solid var(--nep-blanc);
+	border-radius: 8px;
+	text-decoration: none;
+}
+
+.nep-peu a.nep-logo:hover { background: var(--nep-escuma); }
+
+.nep-logo__marca {
+	font-family: var(--nep-rotul);
+	font-weight: 900;
+	font-size: 1.6rem;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.nep-logo__nom { font-size: 0.95rem; font-weight: 700; }
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
 
 @media (max-width: 52rem) {
@@ -1202,3 +1264,85 @@ html {
 .nep-video__text { padding-bottom: 1rem; max-width: 46rem; }
 
 .nep-video__missio { margin: 2rem 0 0; }
+
+
+/* ---------- Carrusel de la portada ---------- */
+.nep-carrusel .nep-dins,
+.nep-carrusel__marc { min-width: 0; max-width: 100%; }
+
+.nep-carrusel__pista {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: min(82%, 22rem);
+	gap: 1.25rem;
+	margin-top: 1.5rem;
+	padding: 0.25rem 0.25rem 1rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+}
+
+.nep-carrusel__targeta {
+	scroll-snap-align: start;
+	padding: 1.25rem 1.35rem 1.1rem;
+	background: var(--nep-blanc);
+	border: 2px solid var(--nep-tinta);
+	border-top: 8px solid var(--nep-mar);
+}
+
+.nep-carrusel__targeta h3 { margin: 0 0 0.5rem; font-family: var(--nep-rotul); font-weight: 900; font-size: 2rem; line-height: 1; text-transform: uppercase; }
+.nep-carrusel__targeta p { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.nep-carrusel__num { font-family: var(--nep-rotul); font-weight: 900; font-size: 1.1rem; color: var(--nep-mar); }
+.nep-carrusel__mes { margin: 0; }
+.nep-carrusel__mes a { color: var(--nep-mar); font-weight: 700; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+
+.nep-carrusel__controls { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
+
+.nep-carrusel__boto {
+	width: 2.75rem;
+	height: 2.75rem;
+	font-size: 1.4rem;
+	line-height: 1;
+	color: var(--nep-blanc);
+	background: var(--nep-mar);
+	border: 2px solid var(--nep-tinta);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.nep-carrusel__boto[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.nep-carrusel__pista { scroll-behavior: smooth; }
+}
+
+/* ---------- Contingut de les pàgines de guia ---------- */
+.nep-prosa details {
+	margin: 0 0 0.75rem;
+	padding: 0.75rem 1rem;
+	background: var(--nep-blanc);
+	border: 2px solid var(--nep-tinta);
+	border-radius: 6px;
+}
+
+.nep-prosa summary { cursor: pointer; font-weight: 700; font-size: 1.25rem; }
+.nep-prosa details[open] summary { margin-bottom: 0.5rem; }
+
+.nep-prosa .wp-block-table { max-width: 100%; overflow-x: auto; }
+.nep-prosa table { width: 100%; border-collapse: collapse; font-size: 1.1rem; }
+.nep-prosa th, .nep-prosa td { padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; border: 2px solid var(--nep-tinta); }
+.nep-prosa th { background: var(--nep-port); color: var(--nep-blanc); }
+.nep-prosa figcaption { margin-top: 0.5rem; font-size: 1rem; }
+
+.nep-prosa blockquote {
+	margin: 2rem 0;
+	padding: 0.5rem 0 0.5rem 1.25rem;
+	border-left: 8px solid var(--nep-lot);
+}
+
+.nep-prosa blockquote p { font-family: var(--nep-rotul); font-weight: 800; font-size: 1.75rem; line-height: 1.15; }
+.nep-prosa blockquote cite { font-size: 1rem; font-style: normal; }
+.nep-prosa .wp-block-image img { display: block; width: 100%; height: auto; border: 2px solid var(--nep-tinta); }

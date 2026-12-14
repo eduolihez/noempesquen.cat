@@ -40,6 +40,20 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		// Carrusel de la portada (patterns/portada.php).
+		if ( is_front_page() || 'inici' === nep_tema_clau_actual() ) {
+			$js_carrusel = get_template_directory() . '/assets/carrusel.js';
+			wp_enqueue_script(
+				'noempesquen-carrusel',
+				get_template_directory_uri() . '/assets/carrusel.js',
+				array(),
+				file_exists( $js_carrusel ) ? (string) filemtime( $js_carrusel ) : null,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 		// Suggeriment d'idioma: només a la portada i el simulador en castellà (patterns/capcalera.php).
 		if ( 'es' === nep_tema_idioma() && ( is_front_page() || 'simulador' === nep_tema_clau_actual() ) ) {
 			$js = get_template_directory() . '/assets/suggeriment-idioma.js';
@@ -126,6 +140,34 @@ function nep_tema_pagines(): array {
 		'projecte'     => array(
 			'es' => 'sobre-el-proyecto',
 			'ca' => 'sobre-el-projecte',
+		),
+		'tipus'        => array(
+			'es' => 'tipos-de-estafas-digitales',
+			'ca' => 'tipus-destafes-digitals',
+		),
+		'senyals'      => array(
+			'es' => 'senales-de-alerta',
+			'ca' => 'senyals-dalerta',
+		),
+		'que-fer'      => array(
+			'es' => 'que-hacer-si-te-pescan',
+			'ca' => 'que-fer-si-et-pesquen',
+		),
+		'preguntes'    => array(
+			'es' => 'preguntas-frecuentes',
+			'ca' => 'preguntes-frequents',
+		),
+		'recursos'     => array(
+			'es' => 'recursos-y-ayuda',
+			'ca' => 'recursos-i-ajuda',
+		),
+		'privacitat'   => array(
+			'es' => 'politica-de-privacidad',
+			'ca' => 'politica-de-privacitat',
+		),
+		'cookies'      => array(
+			'es' => 'politica-de-cookies',
+			'ca' => 'politica-de-galetes',
 		),
 	);
 }

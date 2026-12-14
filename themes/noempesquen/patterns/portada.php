@@ -42,6 +42,14 @@ $nep_nivell = array(
 	),
 );
 $nep_num    = 0;
+$nep_es     = 'es' === nep_tema_idioma();
+$nep_estafes = array(
+	array( _x( 'Phishing', 'tema', 'noempesquen' ), _x( 'El correu que sembla del teu banc i et porta a una pàgina falsa.', 'tema', 'noempesquen' ), 'phishing' ),
+	array( _x( 'Smishing', 'tema', 'noempesquen' ), _x( 'L\'SMS que diu que el teu paquet està retingut i et fa pagar una taxa.', 'tema', 'noempesquen' ), 'smishing' ),
+	array( _x( 'Vishing', 'tema', 'noempesquen' ), _x( 'La trucada d\'un «tècnic» que et demana un codi o una contrasenya.', 'tema', 'noempesquen' ), 'vishing' ),
+	array( _x( 'Falsa inversió', 'tema', 'noempesquen' ), _x( 'Guanys enormes i sense risc: el truc perfecte per quedar-se els teus diners.', 'tema', 'noempesquen' ), $nep_es ? 'inversiones' : 'inversions' ),
+);
+$nep_total   = count( $nep_estafes );
 ?>
 <!-- wp:html -->
 <section class="nep-ham" aria-labelledby="nep-titol">
@@ -87,6 +95,31 @@ $nep_num    = 0;
 <li><span class="nep-passos__num" aria-hidden="true">2</span><h3><?php echo esc_html_x( 'Decideixes', 'tema', 'noempesquen' ); ?></h3><p><?php echo esc_html_x( 'Obres, esborres, denuncies o bloquejes. També pots mirar cada detall amb lupa.', 'tema', 'noempesquen' ); ?></p></li>
 <li><span class="nep-passos__num" aria-hidden="true">3</span><h3><?php echo esc_html_x( 'Veus què passa', 'tema', 'noempesquen' ); ?></h3><p><?php echo esc_html_x( 'El joc t\'ensenya la conseqüència i les pistes que et podien haver avisat.', 'tema', 'noempesquen' ); ?></p></li>
 </ol>
+</div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="nep-seccio nep-carrusel" aria-labelledby="nep-carrusel-titol">
+<div class="nep-dins">
+<h2 id="nep-carrusel-titol"><?php echo esc_html_x( 'Les estafes més habituals', 'tema', 'noempesquen' ); ?></h2>
+<p class="nep-seccio__intro"><?php echo esc_html_x( 'Quatre enganys que et poden arribar qualsevol dia. Desplaça\'t i descobreix com funcionen.', 'tema', 'noempesquen' ); ?></p>
+<div class="nep-carrusel__marc" role="group" aria-roledescription="<?php echo esc_attr_x( 'carrusel', 'tema', 'noempesquen' ); ?>" aria-label="<?php echo esc_attr_x( 'Les estafes més habituals', 'tema', 'noempesquen' ); ?>" data-nep-carrusel>
+<div class="nep-carrusel__pista" tabindex="0" role="group" aria-label="<?php echo esc_attr_x( 'Diapositives', 'tema', 'noempesquen' ); ?>">
+<?php foreach ( $nep_estafes as $nep_i => $nep_estafa ) : ?>
+<article class="nep-carrusel__targeta" role="group" aria-roledescription="<?php echo esc_attr_x( 'diapositiva', 'tema', 'noempesquen' ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: número de diapositiva, 2: total. */ _x( '%1$d de %2$d', 'tema', 'noempesquen' ), $nep_i + 1, $nep_total ) ); ?>">
+<p class="nep-carrusel__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $nep_i + 1 ) ); ?></p>
+<h3><?php echo esc_html( $nep_estafa[0] ); ?></h3>
+<p><?php echo esc_html( $nep_estafa[1] ); ?></p>
+<p class="nep-carrusel__mes"><a href="<?php echo esc_url( nep_tema_url( 'tipus', null, $nep_estafa[2] ) ); ?>"><?php echo esc_html_x( 'Llegeix-ne més', 'tema', 'noempesquen' ); ?><span class="screen-reader-text">: <?php echo esc_html( $nep_estafa[0] ); ?></span></a></p>
+</article>
+<?php endforeach; ?>
+</div>
+<div class="nep-carrusel__controls" hidden>
+<button type="button" class="nep-carrusel__boto" data-nep-ant aria-label="<?php echo esc_attr_x( 'Diapositiva anterior', 'tema', 'noempesquen' ); ?>"><span aria-hidden="true">&larr;</span></button>
+<button type="button" class="nep-carrusel__boto" data-nep-seg aria-label="<?php echo esc_attr_x( 'Diapositiva següent', 'tema', 'noempesquen' ); ?>"><span aria-hidden="true">&rarr;</span></button>
+</div>
+</div>
 </div>
 </section>
 <!-- /wp:html -->
