@@ -53,8 +53,6 @@ Estado a 2026-11-03. Sin mergear a `master`.
 **Queda**
 
 - Revisión humana de las traducciones (Edu). Pendientes concretos: estilo del estafador en `remei-02` (sin ¿ ni tildes), botón de `llissa-04` que pasa de 24 a 34 caracteres, «Brúixola» sin traducir, correo de contacto al admin en catalán (interno), `/admin/` sin selector de idioma.
-- Recorrido móvil en ES: `tests/e2e/es/recorregut.spec.js:195` está en `test.fixme`. Posible bug real: en ES no aparece el botón «Parla» en el dock. Investigar.
-- Decisión de Edu: enviar `/wp-sitemap.xml` a Search Console (el `/sitemap.xml` de TSF desaparece).
 - Decisión de Edu: nombre del selector («Castellano» o «Español»).
 - 301 sin verificar en wp-env (no hay `.htaccess` en local). Comprobar en producción con el orden de `docs/despliegue-i18n.md`.
 - Despliegue: zip → migración → smoke sin 301 → 301 → purga Varnish → smoke completo.
@@ -71,16 +69,24 @@ Requisitos del PDF del profesor, independientes del concurso.
 - **Dark Mode:** oculto en el simulador por código (`includes/extensions-externes.php`).
 - **Backup:** UpdraftPlus, copia completa en el servidor antes de cada despliegue. Zips de rollback en `dist/*.anterior-*.zip`.
 
+### Hecho el 2026-12-14 (ronda 2, desplegado)
+
+- Search Console: propiedad `https://noempesquen.cat/` verificada con la meta de Yoast; `wp-sitemap.xml` enviado (estado «No se ha podido obtener» al principio, normal; revisar en unos días). Para que Google verificase hubo que tratar `Google-Site-Verification` e `InspectionTool` como robots en la redirección de idioma.
+- SEO: un solo `og:locale`, títulos de `/videos/` ≤ 60, cuenta en `noindex`, migas localizadas, `llms.txt` con sección de guías, `og:image` por defecto (`assets/og-noempesquen.png`, generada con `scripts/genera-og.mjs`) y 404 localizada ES/CA.
+- Accesibilidad: `<h1>` oculto en el HTML del simulador, `.nep-carrusel__controls[hidden]`; axe sin violaciones en 16 páginas de producción.
+- Complianz: asistente completado (UE/RGPD, sin escáner ni cookiedatabase, sin estadísticas), banner activo con textos en catalán. **Limitación:** la versión gratuita usa un solo idioma, así que en `/` (ES) el banner sale en catalán.
+- Despliegue: `.htaccess` sigue con 302 a propósito (cambiar a 301 es difícil de revertir en clientes); las URLs absolutas `https://` en el bloque `nep-i18n` siguen pendientes.
+- `npm audit`: las 19 alertas de Dependabot son devDependencies y no entran en el zip; quedan ~7 sin parche en rango.
+
 ### Pendiente de este bloque
 
 - Cuenta de administrador para el profesorado (**lo último**, falta el email).
-- Wordfence: registrar licencia (pide email y aceptar términos).
-- Complianz: asistente con datos legales (titular, dirección) y banner. Sin él no hay banner de cookies.
-- Tawk.to: crear cuenta y widget; activar, excluir el simulador y condicionarlo al consentimiento.
+- Wordfence: Edu debe pegar la clave de licencia gratuita («Install an existing license»); luego revisar el firewall.
+- Tawk.to: widget creado en su panel; falta activar el plugin, excluir el simulador y condicionarlo al consentimiento (Complianz no lo trae en su lista: hay que bloquearlo con `data-category`/filtro propio).
+- Banner de Complianz en español (plugin propio con filtro de textos por idioma).
 - Logos oficiales para el pie (hoy son tarjetas con texto).
 - Páginas antiguas (patrones sin `post_content`): Yoast las ve casi vacías, no saldrán en verde.
 - Categorías/etiquetas: no hay entradas; opcional según el PDF.
-- El simulador no tiene `<h1>` en el HTML servido (preexistente, la app pinta los títulos).
 
 ## Pendientes conocidos
 
